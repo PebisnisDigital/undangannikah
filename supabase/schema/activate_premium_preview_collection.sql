@@ -1,0 +1,1 @@
+update public.templates set is_active=true where (slug,config->>'renderer') in (('little-bride-groom','chibi'),('golden-entrance','cinematic'),('enchanted-bloom','animated'),('wedding-village','interactive'));
