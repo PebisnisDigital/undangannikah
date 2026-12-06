@@ -1,0 +1,4 @@
+import {login} from '../actions';
+import '../admin.css';
+export const dynamic='force-dynamic';
+export default async function Login({searchParams}){const p=await searchParams;return <div className="admin-login"><div className="admin-login-card"><span className="admin-kicker">UNDANGAN DIGITAL</span><h1>Super Admin</h1><p>Masuk dengan akun administrator yang telah diotorisasi.</p>{p.error&&<p role="alert" className="admin-error">Login gagal atau akses tidak diizinkan.</p>}<form action={login}><label>Email<input type="email" name="email" autoComplete="username" required maxLength={254}/></label><label>Password<input type="password" name="password" autoComplete="current-password" required maxLength={1024}/></label><button type="submit">Masuk dashboard</button></form></div></div>}
