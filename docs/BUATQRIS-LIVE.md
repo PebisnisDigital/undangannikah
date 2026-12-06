@@ -1,0 +1,7 @@
+# QRIS-only release gate
+Set BUATQRIS_ACCOUNT_ID, BUATQRIS_SECRET_TOKEN and BUATQRIS_SIGNING_SECRET directly in Supabase Edge Function secrets. Never commit them. Use a merchant authorized for this project; do not regenerate BADAI credentials or replace its callbacks.
+1. BUATQRIS_MODE=test, BUATQRIS_LIVE_APPROVED=false. Confirm sandbox merchant and activate only a deliberately selected test plan. Create sandbox QR, use merchant dashboard test_pay, verify signature, callback and poll evidence. No actual funds or entitlement.
+2. Provider creation and status must supply transaction_id, amount, total_amount, explicit is_test matching the transaction, and creation expiry and safe QR. The current public docs omit some of these fields in their sample: inspect actual sandbox and approved production contract before enabling. Missing evidence holds the transaction for review; do not weaken verification without verified provider contract.
+3. Set prices and duration intentionally. Only after signed callback, status, expiry, duplicate events, refunds/reconciliation and merchant account are verified, set BUATQRIS_MODE=live and BUATQRIS_LIVE_APPROVED=true. Live creation omits test=1. No live request has been made by development.
+Callback: https://hbwqbmpmguzcunaolmnz.supabase.co/functions/v1/undangan-buatqris
+If new payments must be stopped, set BUATQRIS_MODE=disabled; existing verification remains available with credentials. Never rotate signing secret while outstanding transactions require it without a migration plan. Admin payment view: /admin/payments.
