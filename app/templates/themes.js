@@ -1,0 +1,7 @@
+export const colors={sage:['#e5eadb','#50634b'],gold:['#f4e8cc','#6b4924'],rose:['#fae6e8','#925668'],midnight:['#142b39','#f4dca8'],ivory:['#f7f3eb','#594b42'],noor:['#eae9f3','#554475'],emerald:['#17483b','#f4dfac'],desert:['#f3e2cb','#8b5536']};
+export const themes=['sage','gold','rose','midnight','ivory','noor','emerald','desert'];
+export const categories=['Elegant Wedding','Islamic Wedding','Chibi 3D Wedding','Cinematic Wedding','Interactive Wedding'];
+export const concepts=[
+['Little Bride & Groom','Chibi 3D Wedding','Karakter mini pasangan dalam taman pernikahan','🌷'],['Mini Royal','Chibi 3D Wedding','Pasangan chibi di istana mini','♔'],['Chibi Nusantara','Chibi 3D Wedding','Busana adat dalam diorama mungil','❋'],['Tiny Love Story','Chibi 3D Wedding','Kisah cinta dalam dunia miniatur','♡'],
+['Golden Entrance','Cinematic Wedding','Pintu istana terbuka menuju lorong bunga','✦'],['Moonlit Vows','Cinematic Wedding','Suasana malam dan cahaya bulan','☾'],['Garden of Light','Cinematic Wedding','Perjalanan sinematik ke taman cahaya','✧'],['Love in Frames','Cinematic Wedding','Cerita pernikahan seperti rangkaian film','▣'],
+['Wedding Village','Interactive Wedding','Jelajahi lokasi acara virtual','⌂'],['Journey of Us','Interactive Wedding','Perjalanan cinta melalui beberapa adegan','➳'],['Secret Garden','Interactive Wedding','Buka kejutan di taman virtual','❀'],['Guest Quest','Interactive Wedding','Interaksi tamu dalam pengalaman virtual','◇']];
