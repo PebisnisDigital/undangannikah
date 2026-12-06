@@ -1,0 +1,4 @@
+'use server';
+import {requireAdmin,api} from '../lib';
+import {redirect} from 'next/navigation';
+export async function saveSettings(f){const {token}=await requireAdmin();const bps=Math.round(Number(f.get('percent'))*100);if(!Number.isInteger(bps)||bps<0||bps>10000)redirect('/admin/affiliates?status=invalid');let ok=false;try{const r=await api('/rest/v1/affiliate_settings?id=eq.1',{token,method:'PATCH',body:{commission_bps:bps,enabled:f.get('enabled')==='on'},headers:{Prefer:'return=representation'}});ok=r.ok&&(await r.json()).length===1;}catch{}redirect('/admin/affiliates?status='+(ok?'saved':'failed'));}
