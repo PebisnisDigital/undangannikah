@@ -1,0 +1,2 @@
+export const dynamic='force-dynamic';
+export async function GET(){const url=process.env.NEXT_PUBLIC_SUPABASE_URL;const key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;let ok=false;try{if(url&&key){const res=await fetch(new URL('/rest/v1/templates?select=id&limit=1',url),{headers:{apikey:key},cache:'no-store',signal:AbortSignal.timeout(5000)});ok=res.ok}}catch{}return Response.json({app:'undangan-digital',database:ok?'connected':'unavailable'},{status:ok?200:503,headers:{'Cache-Control':'no-store'}})}
