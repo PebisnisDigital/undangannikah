@@ -1,0 +1,5 @@
+import {adminSession,COOKIE,rows} from '../../lib';
+import {cookies} from 'next/headers';
+import {uuid,storage,photoPath} from '../../../builder/lib';
+export const dynamic='force-dynamic';
+export async function GET(req){const session=await adminSession((await cookies()).get(COOKIE)?.value);if(!session)return new Response(null,{status:401});const id=new URL(req.url).searchParams.get('reseller')||'';if(!uuid(id))return new Response(null,{status:404});try{const b=(await rows(session.token,'brand_drafts','select=logo_path&reseller_id=eq.'+id))[0];if(!photoPath(b?.logo_path,id))return new Response(null,{status:404});const r=await storage('authenticated/brand-logos/'+b.logo_path,session.token);if(!r.ok)return new Response(null,{status:404});return new Response(r.body,{headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Type':{'png':'image/png','jpg':'image/jpeg','webp':'image/webp'}[b.logo_path.split('.').pop()]}});}catch{return new Response(null,{status:503});}}
