@@ -1,0 +1,5 @@
+import {customer,uuid} from '../../../builder/lib';
+import {adminSession,api,COOKIE} from '../../../admin/lib';
+import {cookies} from 'next/headers';
+export const dynamic='force-dynamic';
+export async function GET(req){const id=new URL(req.url).searchParams.get('id')||'';if(!uuid(id))return new Response(null,{status:404});const admin=await adminSession((await cookies()).get(COOKIE)?.value),session=admin||await customer();if(!session)return new Response(null,{status:404});try{const r=await api('/rest/v1/rpc/withdrawal_proof',{token:session.token,method:'POST',body:{p_id:id}});if(!r.ok)throw Error();const data=await r.json();const m=typeof data==='string'&&data.match(/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/);if(!m)throw Error();const bytes=Buffer.from(m[2],'base64');if(bytes.length>400000)throw Error();return new Response(bytes,{headers:{'Content-Type':'image/'+m[1],'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox",'Content-Disposition':'inline; filename="bukti-transfer.'+(m[1]==='jpeg'?'jpg':m[1])+'"' }});}catch{return new Response(null,{status:404});}}
