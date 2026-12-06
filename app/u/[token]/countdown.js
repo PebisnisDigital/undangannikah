@@ -1,0 +1,3 @@
+'use client';
+import {useState,useEffect} from 'react';
+export default function Countdown({date,time}){const [now,setNow]=useState(null);useEffect(()=>{setNow(Date.now());const t=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(t)},[]);const target=Date.parse(date+'T'+time+':00+07:00');if(now===null||!Number.isFinite(target))return <p>Waktu acara: {date} · {time} WIB</p>;const s=Math.max(0,Math.floor((target-now)/1000));return s===0?<p>Hari acara telah tiba atau berlalu.</p>:<div className="pub-count">{[[Math.floor(s/86400),'Hari'],[Math.floor(s/3600)%24,'Jam'],[Math.floor(s/60)%60,'Menit'],[s%60,'Detik']].map(([v,n])=><div key={n}><strong>{v}</strong><small>{n}</small></div>)}</div>}
