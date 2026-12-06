@@ -1,0 +1,1 @@
+create policy brand_logo_admin_read on storage.objects for select to authenticated using(bucket_id='brand-logos' and exists(select 1 from public.admin_members where user_id=(select auth.uid())));
