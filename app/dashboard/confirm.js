@@ -1,0 +1,2 @@
+'use client';
+export default function Confirm({children,label='Hapus'}){return <button type="submit" className="d-danger" onClick={e=>{if(!window.confirm(label+'? Tindakan ini tidak dapat dibatalkan.'))e.preventDefault();}}>{children||label}</button>;}
