@@ -1,0 +1,5 @@
+import {customer,photoPath} from '../lib';
+import {rows} from '../../admin/lib';
+import {uuid,storage} from '../lib';
+export const dynamic='force-dynamic';
+export async function GET(req){const s=await customer();if(!s)return new Response(null,{status:401});const id=new URL(req.url).searchParams.get('id')||'';if(!uuid(id))return new Response(null,{status:404});try{const a=await rows(s.token,'invitations','select=event_data&id=eq.'+id+'&owner_id=eq.'+s.user.id);const p=a[0]?.event_data?.photo;if(!photoPath(p,s.user.id))return new Response(null,{status:404});const r=await storage('authenticated/invitation-photos/'+p,s.token);if(!r.ok)return new Response(null,{status:404});const type={'jpg':'image/jpeg','png':'image/png','webp':'image/webp'}[p.split('.').pop()];return new Response(r.body,{headers:{'Content-Type':type,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});}catch{return new Response(null,{status:503});}}
