@@ -1,0 +1,9 @@
+'use server';
+import {requireAdmin,api} from '../lib';
+import {uuid} from '../../builder/lib';
+import {redirect} from 'next/navigation';
+async function rpc(name,body){const {token}=await requireAdmin();try{const r=await api('/rest/v1/rpc/'+name,{token,method:'POST',body});return r.ok?await r.json():false;}catch{return false;}}
+function finish(ok){redirect('/admin/withdrawals?status='+(ok?'saved':'failed'))}
+export async function saveRules(f){const min=Number(f.get('minimum')),days=Number(f.get('days'));if(!Number.isSafeInteger(min)||min<1000||min>1e9||!Number.isInteger(days)||days<0||days>365)finish(false);finish(await rpc('withdrawal_rules',{p_enabled:f.get('enabled')==='on',p_min:min,p_days:days})===true);}
+export async function release(f){const id=String(f.get('order')||'');if(!uuid(id)||f.get('confirm')!=='on')finish(false);finish(await rpc('withdrawal_release',{p_order:id})===true);}
+export async function review(f){await requireAdmin();const id=String(f.get('id')||''),action=String(f.get('action')||''),note=String(f.get('note')||'').trim(),ref=String(f.get('reference')||'').trim();if(!uuid(id)||!['approve','reject','paid'].includes(action)||f.get('confirm')!=='on'||note.length>500||ref.length>150)finish(false);let proof=null;if(action==='paid'){const file=f.get('proof');if(!file||typeof file.arrayBuffer!=='function'||file.size<12||file.size>400000)finish(false);const bytes=Buffer.from(await file.arrayBuffer());let mime='';if(bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))mime='png';else if(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)mime='jpeg';else if(bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP')mime='webp';if(!mime)finish(false);proof='data:image/'+mime+';base64,'+bytes.toString('base64');}const result=await rpc('withdrawal_review',{p_id:id,p_action:action,p_note:note,p_ref:ref,p_proof:proof,p_confirm:true});finish(result==='saved');}
