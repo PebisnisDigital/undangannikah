@@ -1,0 +1,6 @@
+import {requireCustomer,uuid} from '../builder/lib';
+import {rows} from '../admin/lib';
+import Checkout from './checkout';
+import './checkout.css';
+export const dynamic='force-dynamic';
+export default async function Page({searchParams}){const {token,user}=await requireCustomer();const p=await searchParams;let invitation=null,plans=[],previous=null,error=false;try{if(uuid(p.invitation||'')){const list=await rows(token,'invitations','select=id,title&id=eq.'+p.invitation+'&owner_id=eq.'+user.id);invitation=list[0];}if(invitation){[plans,previous]=await Promise.all([rows(token,'plans','select=id,name,price_idr,duration_days&is_active=eq.true&price_idr=gt.0&order=price_idr.asc'),rows(token,'buatqris_payments','select=order_id,plan_name,amount_idr,total_idr,status,qr_image,expires_at,is_test&invitation_id=eq.'+invitation.id+'&buyer_id=eq.'+user.id+'&order=created_at.desc&limit=1').then(a=>a[0]||null)]);}}catch{error=true;}return <main className="pay-shell"><nav><a href="/dashboard">← Dashboard</a><strong>Undangan Digital</strong></nav><h1>Checkout undangan</h1><p>Payment gateway: BuatQRIS</p>{error?<p>Data belum dapat dimuat.</p>:!invitation?<p>Pilih undangan milik Anda dari dashboard terlebih dahulu.</p>:<Checkout invitation={invitation} plans={plans} previous={previous}/>}</main>}
