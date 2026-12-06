@@ -1,0 +1,2 @@
+import {NextResponse} from 'next/server';
+export async function GET(req,{params}){const {code}=await params;const out=NextResponse.redirect(new URL('/templates',req.url));if(/^[a-z0-9]{8,24}$/i.test(code)&&!req.cookies.get('undangan_ref')?.value){out.cookies.set('undangan_ref',code.toUpperCase(),{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',maxAge:30*86400});}return out;}
