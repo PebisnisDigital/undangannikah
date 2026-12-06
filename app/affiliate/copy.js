@@ -1,3 +1,3 @@
 'use client';
 import {useState} from 'react';
-export default function Copy({link}){const [status,set]=useState('');return <><input readOnly value={link} aria-label="Link referral" onFocus={e=>e.target.select()}/><button type="button" onClick={async()=>{try{await navigator.clipboard.writeText(link);set('Tersalin');}catch{set('Pilih dan salin link secara manual.');}}}>Salin link</button><span role="status">{status}</span></>}
+export default function Copy({link,label='Salin link',inputLabel='Teks untuk disalin'}){const [status,set]=useState('');return <><input className="copy-field" readOnly value={link} aria-label={inputLabel} onFocus={e=>e.target.select()}/><button type="button" onClick={async()=>{try{await navigator.clipboard.writeText(link);set('Tersalin');}catch{set('Pilih dan salin link secara manual.');}}}>{label}</button><span role="status">{status}</span></>}
